@@ -104,7 +104,7 @@ Sau khi cài xong, khởi động lại máy tính nếu hệ thống yêu cầu
 
 ### 1.3. Khởi tạo tài khoản người dùng Ubuntu
 
-Sau khi máy khởi động lại, cửa sổ Ubuntu tự mở (hoặc mở **Ubuntu 24.04** từ Start Menu). Nhập tên người dùng (username) và mật khẩu (password) cho tài khoản Linux.
+Sau khi máy khởi động lại, mở **Ubuntu 24.04**. Nhập tên người dùng (username) và mật khẩu (password) cho tài khoản Linux.
 
 <img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3e46d69b-eb8d-4b0b-a43b-efe70577dcb6" />
 
@@ -112,19 +112,13 @@ Tạo tài khoản người dùng khi chạy Ubuntu lần đầu
 
 ### 1.4. Kiểm tra phiên bản WSL
 
-Mở CMD (không cần quyền Administrator) và chạy:
+Mở CMD và chạy:
 
 ```bat
 wsl -l -v
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c3fde65b-a2ce-4e90-971a-de3e4c494807" />
 
-Cột **VERSION** phải hiển thị là `2`. Nếu đang là `1`, chạy thêm lệnh sau:
-
-```bat
-wsl --set-version Ubuntu-24.04 2
-```
-
-Kiểm tra danh sách WSL, Ubuntu-24.04 chạy WSL phiên bản 2
 
 ### 1.5. Truy cập vào Ubuntu từ CMD và cập nhật hệ thống
 
@@ -139,6 +133,8 @@ Cập nhật danh sách gói và nâng cấp hệ thống:
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/bf58b17f-1a3b-4d1b-bbdf-b5cfc32c1f58" />
 
 Cập nhật hệ thống Ubuntu bằng apt update và apt upgrade
 
@@ -157,25 +153,18 @@ Thêm nội dung sau, rồi lưu file (`Ctrl + O`, `Enter`, `Ctrl + X`):
 systemd=true
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/76d1fe57-198f-452b-bb64-38b3d7c323d4" />
+
 Cấu hình bật systemd trong file /etc/wsl.conf
 
-Thoát Ubuntu bằng lệnh `exit`, sau đó tại CMD tắt WSL để áp dụng cấu hình:
-
-```bat
-wsl --shutdown
-```
-
-Mở lại Ubuntu từ CMD:
-
-```bat
-wsl -d Ubuntu-24.04
-```
 
 Kiểm tra systemd đã chạy (kết quả phải là `systemd`):
 
 ```bash
 ps -p 1 -o comm=
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3b7a5c0d-b3de-4523-bae2-863d7611a7b5" />
 
 Kiểm tra systemd đã hoạt động trong WSL
 
@@ -187,19 +176,15 @@ Kiểm tra systemd đã hoạt động trong WSL
 
 ```bash
 sudo apt install -y ca-certificates curl gnupg
-```
 
-```bash
 sudo install -m 0755 -d /etc/apt/keyrings
-```
 
-```bash
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-```
 
-```bash
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/262fc8ed-5324-4365-9f93-84a5e28bbbb6" />
+
 
 Cài gói phụ trợ và thêm khóa GPG của Docker
 
@@ -207,11 +192,12 @@ Cài gói phụ trợ và thêm khóa GPG của Docker
 
 ```bash
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-```
 
-```bash
 sudo apt update
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/319d5c79-0421-4df6-9d3b-683d0e3a1493" />
+
 
 Thêm kho Docker và cập nhật danh sách gói
 
@@ -221,6 +207,9 @@ Thêm kho Docker và cập nhật danh sách gói
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/df1a8a0c-5989-45f0-bcba-ae512ddefbfd" />
+
+
 Cài đặt Docker Engine và Docker Compose plugin
 
 ### 2.4. Cho phép người dùng hiện tại chạy Docker không cần sudo
@@ -228,18 +217,14 @@ Cài đặt Docker Engine và Docker Compose plugin
 ```bash
 sudo usermod -aG docker $USER
 ```
-
-Thoát Ubuntu bằng `exit`, tại CMD chạy `wsl --shutdown`, rồi mở lại Ubuntu bằng `wsl -d Ubuntu-24.04` để nhóm `docker` có hiệu lực.
-
 Kiểm tra dịch vụ Docker đang chạy:
 
 ```bash
 sudo systemctl enable --now docker
-```
-
-```bash
 sudo systemctl status docker --no-pager
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c05f0cfe-4030-472b-a2b6-b86491c531f8" />
 
 Dịch vụ Docker đang ở trạng thái active (running)
 
@@ -247,15 +232,11 @@ Dịch vụ Docker đang ở trạng thái active (running)
 
 ```bash
 docker --version
-```
-
-```bash
 docker compose version
-```
-
-```bash
 docker run hello-world
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/0337f58f-8874-490b-9ae9-ef7f46368a59" />
 
 Kiểm tra phiên bản Docker, Docker Compose và chạy hello-world thành công
 
@@ -267,13 +248,7 @@ Tên thư mục gốc chứa họ tên và mã sinh viên: `BTL_Web_BuiDuyLinh_K
 
 ```bash
 cd ~
-```
-
-```bash
 mkdir -p BTL_Web_BuiDuyLinh_K235480106041
-```
-
-```bash
 cd BTL_Web_BuiDuyLinh_K235480106041
 ```
 
@@ -282,6 +257,8 @@ Tạo các thư mục con cho Nginx, Node-RED, MariaDB và thư mục ảnh minh
 ```bash
 mkdir -p nginx/html/web1 nginx/html/web2 nginx/html/api nodered/data mariadb/data images
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/621588a2-52a8-41ef-9494-7049efc3021c" />
+
 
 Cấp quyền cho thư mục dữ liệu của Node-RED (container Node-RED chạy với UID 1000):
 
@@ -293,11 +270,10 @@ Cài công cụ `tree` và xem cấu trúc thư mục:
 
 ```bash
 sudo apt install -y tree
-```
-
-```bash
 tree -a
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9074052f-2d86-4d2a-a682-d244f2d9b7aa" />
+
 
 Cấu trúc thư mục dự án BTL_Web_BuiDuyLinh_K235480106041
 
@@ -307,13 +283,18 @@ Cấu trúc thư mục dự án BTL_Web_BuiDuyLinh_K235480106041
 
 ### 4.1. Trang quản trị tên miền tại nhà đăng ký
 
+
 Đăng nhập trang quản trị của nhà cung cấp nơi đăng ký tên miền `duylinhk59kmt.id.vn` để kiểm tra tên miền đang hoạt động.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/04611564-15ef-48cc-be1a-2837cdf1a694" />
 
 Trang quản trị tên miền duylinhk59kmt.id.vn tại nhà đăng ký
 
 ### 4.2. Đăng ký tài khoản Cloudflare và thêm tên miền
 
 Truy cập `https://dash.cloudflare.com`, đăng ký hoặc đăng nhập tài khoản. Chọn **Add a domain** (Onboard a domain), nhập `duylinhk59kmt.id.vn`, chọn gói **Free**.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/33a1a8ed-4a4e-41ff-9309-b4480743359e" />
 
 Thêm tên miền duylinhk59kmt.id.vn vào Cloudflare
 
@@ -323,11 +304,15 @@ Cloudflare cung cấp 2 nameserver. Quay lại trang quản trị tên miền �
 
 Cloudflare cung cấp 2 nameserver cần cấu hình
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/e74d9059-444e-4aa3-ba71-2ab151e2db21" />
+
 Đổi nameserver tại nhà đăng ký tên miền sang nameserver của Cloudflare
 
 ### 4.4. Xác nhận tên miền ở trạng thái Active
 
 Chờ vài phút đến vài giờ để DNS cập nhật. Tại Cloudflare, bấm **Check nameservers now** cho đến khi tên miền hiển thị trạng thái **Active**.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/96d10e6b-344e-41f3-b8f9-ecadf9e7b4d3" />
 
 Tên miền duylinhk59kmt.id.vn ở trạng thái Active trên Cloudflare
 
@@ -337,15 +322,19 @@ Tên miền duylinhk59kmt.id.vn ở trạng thái Active trên Cloudflare
 
 ### 5.1. Tạo tunnel
 
-Tại Cloudflare Dashboard, vào **Zero Trust** (hoặc **Networking → Tunnels**) rồi chọn **Create a tunnel**. Chọn loại **Cloudflared**, đặt tên tunnel là `tunnel-btl-k235480106041`.
+Tại Cloudflare Dashboard, vào **Networking → Tunnels** rồi chọn **Create a tunnel**. Chọn loại **Cloudflared**, đặt tên tunnel là `tunnel-btl-k235480106041`.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/f3baa251-4678-436f-8a24-7edf39f9aac7" />
 
 Tạo Cloudflare Tunnel tên tunnel-btl-k235480106041
 
 ### 5.2. Lấy token của tunnel
 
-Ở bước **Install and run connectors**, chọn môi trường **Docker**. Cloudflare hiển thị lệnh dạng `docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <TOKEN>`. Sao chép đoạn **TOKEN** (chuỗi dài phía sau `--token`) để dán trực tiếp vào file `docker-compose.yml` ở bước sau.
+Ở bước **Install and run connectors**, chọn môi trường **Docker**. 
 
-Màn hình lấy token của tunnel (môi trường Docker)
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/c2f3486c-d264-49ff-b773-bde9b7aea27a" />
+
+Lấy token của tunnel (môi trường Docker)
 
 ### 5.3. Cấu hình Public Hostname (định tuyến tên miền phụ)
 
@@ -361,15 +350,27 @@ Chuyển sang tab **Public Hostname** (Published application routes) của tunne
 
 Tên `nginx`, `nodered`, `phpmyadmin` chính là tên dịch vụ trong `docker-compose.yml`; container `cloudflared` nằm cùng mạng Docker nên phân giải được các tên này.
 
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/53cfdc45-d0e1-4d3b-a972-c2b1d9a05ce2" />
+
 Thêm Public Hostname web1.duylinhk59kmt.id.vn trỏ tới http://nginx:80
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/268e020a-aa41-434d-9701-0494c5a057fa" />
 
 Thêm Public Hostname web2.duylinhk59kmt.id.vn trỏ tới http://nginx:80
 
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/f406044a-49a6-4d0f-bd0b-93babae2a0ab" />
+
+
 Thêm Public Hostname nodered.duylinhk59kmt.id.vn trỏ tới http://nodered:1880
+
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/b22609b4-9d43-4efd-9386-9f4452d39171" />
+
 
 Thêm Public Hostname phpmyadmin.duylinhk59kmt.id.vn trỏ tới http://phpmyadmin:80
 
-Tên miền phụ `api` sẽ được thêm ở Bài tập 2.
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c2bf162a-9bdb-4702-9cf3-237617db57ca" />
+
 
 Danh sách Public Hostname đã cấu hình trên tunnel
 
@@ -381,13 +382,8 @@ Trong thư mục dự án, tạo file `docker-compose.yml`:
 
 ```bash
 cd ~/BTL_Web_BuiDuyLinh_K235480106041
-```
-
-```bash
 nano docker-compose.yml
 ```
-
-Dán nội dung sau (thay `DAN_TOKEN_CUA_TUNNEL_VAO_DAY` bằng token đã sao chép ở Bước 5.2):
 
 ```yaml
 name: btl_web_buiduylinh_k235480106041
@@ -448,7 +444,7 @@ services:
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
-    command: tunnel --no-autoupdate run --token DAN_TOKEN_CUA_TUNNEL_VAO_DAY
+    command: tunnel --no-autoupdate run --token eyJhIjoiMmRiMmIxNzg4Zjk5MmQyM2Q4MGI0NzU2NDJiNDA5NjciLCJ0IjoiYjVlMjFhYzAtZGUyNS00NWQ3LWE0NWEtZTgzYTFkYTZkZWE0IiwicyI6Ik1EaGhOV1V4TjJVdE56UTRZaTAwTmpJMkxUa3pOall0T1dJd05EYzNNREF4Wm1FNCJ9
     depends_on:
       - nginx
     networks:
@@ -460,6 +456,9 @@ networks:
 ```
 
 Lưu file bằng `Ctrl + O`, `Enter`, `Ctrl + X`.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/362051c0-41b7-4953-9f81-ebf3c3710a89" />
+
 
 Nội dung file docker-compose.yml trong trình soạn thảo nano
 
@@ -484,6 +483,8 @@ Kiểm tra cú pháp file bằng lệnh:
 ```bash
 docker compose config --quiet && echo "docker-compose.yml hop le"
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3510d4ec-8b8b-4d94-9f66-266822a67438" />
 
 Kiểm tra cú pháp file docker-compose.yml hợp lệ
 
@@ -526,6 +527,9 @@ server {
     }
 }
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/cfd1bb04-14b6-420f-94c8-d9128e14f575" />
+
 
 Nội dung file nginx.conf cấu hình 2 virtual host
 
@@ -585,6 +589,8 @@ nano nginx/html/web1/index.html
 </body>
 </html>
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c682b6ec-e6d4-4ca8-8b6a-5d066c88642a" />
 
 Mã nguồn index.html của Website 1
 
@@ -651,6 +657,8 @@ nano nginx/html/web2/index.html
 </html>
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d1fd410d-e41d-4180-ac38-145cd3005a38" />
+
 Mã nguồn index.html của Website 2
 
 ---
@@ -661,11 +669,11 @@ Mã nguồn index.html của Website 2
 
 ```bash
 cd ~/BTL_Web_BuiDuyLinh_K235480106041
-```
 
-```bash
 docker compose up -d
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/0e5a55c7-fc39-4bb4-b1e6-ee61b8ff27e6" />
 
 Docker Compose kéo image và khởi chạy các dịch vụ
 
@@ -677,6 +685,8 @@ docker compose ps
 
 Cả 5 dịch vụ (`nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared`) phải ở trạng thái `running` (Up).
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3ccc599c-ba48-468b-a91a-05a702b3bbb2" />
+
 Cả 5 container đang chạy (docker compose ps)
 
 ### 8.3. Kiểm tra log của cloudflared
@@ -687,6 +697,8 @@ docker compose logs cloudflared --tail 30
 
 Dòng log có nội dung `Registered tunnel connection` cho biết tunnel đã kết nối thành công tới Cloudflare.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/95e60a5f-2fa2-48cb-b320-fb73c97c0f9d" />
+
 Log cloudflared báo đã đăng ký kết nối tunnel thành công
 
 ### 8.4. Kiểm tra cấu hình Nginx
@@ -695,25 +707,29 @@ Log cloudflared báo đã đăng ký kết nối tunnel thành công
 docker compose exec nginx nginx -t
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a912f575-a6c4-4864-adc4-f49e1574db04" />
+
 Nginx kiểm tra cấu hình thành công (syntax is ok)
 
 ### 8.5. Kiểm tra nhanh bằng curl trong WSL
 
 ```bash
 curl -H "Host: web1.duylinhk59kmt.id.vn" http://localhost
-```
 
-```bash
 curl -H "Host: web2.duylinhk59kmt.id.vn" http://localhost
 ```
 
 Hai lệnh trả về 2 nội dung HTML khác nhau, chứng tỏ Nginx đã phân tách đúng 2 virtual host.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a5c33a6e-cdac-4a5e-b8f4-f773a3385f28" />
 
 Dùng curl kiểm tra Nginx trả về 2 website khác nhau theo Host
 
 ### 8.6. Kiểm tra trạng thái tunnel trên Cloudflare
 
 Tại Cloudflare Zero Trust, vào mục **Tunnels**, tunnel `tunnel-btl-k235480106041` phải hiển thị trạng thái **HEALTHY**.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2855c3eb-b86e-4ade-8ae7-4f245f08741d" />
 
 Tunnel hiển thị trạng thái HEALTHY trên Cloudflare
 
