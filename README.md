@@ -350,26 +350,28 @@ Chuyển sang tab **Public Hostname** (Published application routes) của tunne
 
 Tên `nginx`, `nodered`, `phpmyadmin` chính là tên dịch vụ trong `docker-compose.yml`; container `cloudflared` nằm cùng mạng Docker nên phân giải được các tên này.
 
-<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/53cfdc45-d0e1-4d3b-a972-c2b1d9a05ce2" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a1d1bd2c-dc98-435c-b7cc-97ee73c7cfe6" />
 
 Thêm Public Hostname web1.duylinhk59kmt.id.vn trỏ tới http://nginx:80
 
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/268e020a-aa41-434d-9701-0494c5a057fa" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/bd8628f9-d55f-4e84-8a47-9c22d64d0ede" />
+
 
 Thêm Public Hostname web2.duylinhk59kmt.id.vn trỏ tới http://nginx:80
 
-<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/f406044a-49a6-4d0f-bd0b-93babae2a0ab" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/803fec27-42cb-44d5-93e9-c605e6a5aab8" />
 
 
 Thêm Public Hostname nodered.duylinhk59kmt.id.vn trỏ tới http://nodered:1880
 
 
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/b22609b4-9d43-4efd-9386-9f4452d39171" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/b22d6dc8-00d1-4ccf-a896-7cd8abecfe4b" />
 
 
 Thêm Public Hostname phpmyadmin.duylinhk59kmt.id.vn trỏ tới http://phpmyadmin:80
 
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c2bf162a-9bdb-4702-9cf3-237617db57ca" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/70a561b2-ddea-42eb-8acf-900f77716ea7" />
+
 
 
 Danh sách Public Hostname đã cấu hình trên tunnel
@@ -528,7 +530,7 @@ server {
 }
 ```
 
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/cfd1bb04-14b6-420f-94c8-d9128e14f575" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/adb77f14-468e-4342-811d-3347de759ad2" />
 
 
 Nội dung file nginx.conf cấu hình 2 virtual host
@@ -741,11 +743,15 @@ Tunnel hiển thị trạng thái HEALTHY trên Cloudflare
 
 Mở trình duyệt, truy cập `https://web1.duylinhk59kmt.id.vn`.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/fd273a21-debb-4006-b9b1-153170f6a9ae" />
+
 Website 1 hiển thị trên trình duyệt qua tên miền web1.duylinhk59kmt.id.vn
 
 ### 9.2. Website 2
 
 Truy cập `https://web2.duylinhk59kmt.id.vn`.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1d4d387e-8445-4b6e-80a2-bb51bfb36b91" />
 
 Website 2 hiển thị trên trình duyệt qua tên miền web2.duylinhk59kmt.id.vn
 
@@ -753,15 +759,17 @@ Website 2 hiển thị trên trình duyệt qua tên miền web2.duylinhk59kmt.i
 
 Truy cập `https://nodered.duylinhk59kmt.id.vn`.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/219c050c-017c-4f17-8ed9-6e8cfafc477e" />
+
 Giao diện Node-RED truy cập qua tên miền nodered.duylinhk59kmt.id.vn
 
 ### 9.4. Giao diện phpMyAdmin
 
 Truy cập `https://phpmyadmin.duylinhk59kmt.id.vn`, đăng nhập bằng tài khoản `root` và mật khẩu đã khai báo trong `docker-compose.yml`.
 
-Trang đăng nhập phpMyAdmin qua tên miền phpmyadmin.duylinhk59kmt.id.vn
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/cc96ea4f-f9d3-48e4-bfbc-b722c85f186f" />
 
-Giao diện quản trị phpMyAdmin sau khi đăng nhập, thấy cơ sở dữ liệu btl_web
+Trang đăng nhập phpMyAdmin qua tên miền phpmyadmin.duylinhk59kmt.id.vn
 
 ---
 
@@ -804,7 +812,6 @@ Giao diện quản trị phpMyAdmin sau khi đăng nhập, thấy cơ sở dữ 
 
 # BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API
 
-Bài tập 2 kế thừa toàn bộ hạ tầng của Bài tập 1.
 
 **Ý tưởng API tự thiết kế:** API `GET /api/hocbong` trả về danh sách sinh viên kèm điểm, xếp loại và mức học bổng. Thuật toán xử lý trong Node-RED:
 
@@ -826,13 +833,12 @@ Bài tập 2 kế thừa toàn bộ hạ tầng của Bài tập 1.
 
 ```bash
 cd ~/BTL_Web_BuiDuyLinh_K235480106041
-```
-
-```bash
 docker compose ps
 ```
 
 Mở trình duyệt, truy cập `https://nodered.duylinhk59kmt.id.vn`.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d9af8783-1fb8-4809-9f79-bd6228bd682d" />
 
 Giao diện Node-RED với flow trống trước khi xây dựng API
 
@@ -849,6 +855,8 @@ Từ bảng **Palette** bên trái, kéo node **http in** vào vùng làm việc
 - **URL:** `/api/hocbong`
 
 - **Name:** `GET /api/hocbong`
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/ac83d227-1413-46b0-a414-8c86cd78afbd" />
 
 Cấu hình node http in với method GET và URL /api/hocbong
 
@@ -910,6 +918,8 @@ msg.payload = {
 return msg;
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/369b2161-54ed-4c85-bd62-db52d0781e66" />
+
 Mã thuật toán trong node function tính học bổng
 
 ### 2.3. Kéo node http response
@@ -922,11 +932,15 @@ Kéo node **http response** vào, nhấp đúp và cấu hình:
 
 - **Name:** `Tra ve JSON`
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/907bcb96-3461-4fcd-bf8c-3cbbb622d10c" />
+
 Cấu hình node http response trả về JSON
 
 ### 2.4. Nối dây và Deploy
 
 Nối lần lượt: **http in → function → http response**. Bấm nút **Deploy** màu đỏ ở góc trên bên phải để áp dụng.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/e8a9b664-f02e-4c4a-a304-6ab22e6a5ed0" />
 
 Flow hoàn chỉnh gồm http in, function, http response sau khi Deploy
 
@@ -934,15 +948,12 @@ Flow hoàn chỉnh gồm http in, function, http response sau khi Deploy
 
 ```bash
 curl http://localhost:1880/api/hocbong
-```
 
-```bash
 curl "http://localhost:1880/api/hocbong?min=8.5"
-```
 
-```bash
 curl "http://localhost:1880/api/hocbong?min=abc"
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/7ef280b3-b808-4487-9cb4-71377a5dc0a6" />
 
 Gọi API trực tiếp tới Node-RED bằng curl, nhận JSON đúng định dạng
 
@@ -954,9 +965,7 @@ Gọi API trực tiếp tới Node-RED bằng curl, nhận JSON đúng định d
 
 ```bash
 cd ~/BTL_Web_BuiDuyLinh_K235480106041
-```
 
-```bash
 nano nginx/nginx.conf
 ```
 
@@ -987,6 +996,8 @@ server {
 }
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/7ef8b624-7ae8-4bea-ab2d-4e6afcf676ce" />
+
 Khối server api trong nginx.conf có location /api/ và proxy_pass
 
 **Giải thích cách tránh lỗi CORS và Mixed Content:**
@@ -1001,11 +1012,11 @@ Khối server api trong nginx.conf có location /api/ và proxy_pass
 
 ```bash
 docker compose exec nginx nginx -t
-```
 
-```bash
 docker compose exec nginx nginx -s reload
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/cdecc7d0-0c92-493e-82f1-9343e61b5f04" />
 
 Kiểm tra và reload cấu hình Nginx thành công
 
@@ -1016,6 +1027,8 @@ Vào tunnel `tunnel-btl-k235480106041` trên Cloudflare, thêm Public Hostname m
 | Subdomain | Domain | Service (URL) |
 |---|---|---|
 | api | duylinhk59kmt.id.vn | http://nginx:80 |
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9bc3230f-4a58-4ea0-b29a-59bbe1ad1b37" />
 
 Thêm Public Hostname api.duylinhk59kmt.id.vn trỏ tới http://nginx:80
 
@@ -1107,6 +1120,8 @@ nano nginx/html/api/index.html
 </html>
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/4593596a-874d-431c-a1f4-b3453c7acc34" />
+
 Mã nguồn index.html của trang gọi API
 
 ### 4.2. Tạo file JavaScript script.js (fetch API)
@@ -1181,6 +1196,8 @@ document.getElementById("btnTatCa").addEventListener("click", function () {
 taiDuLieu("");
 ```
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/35857426-a8f0-4765-8bff-7746085b5dde" />
+
 Mã nguồn script.js sử dụng fetch API
 
 ---
@@ -1191,11 +1208,15 @@ Mã nguồn script.js sử dụng fetch API
 
 Mở trình duyệt, truy cập trực tiếp `https://api.duylinhk59kmt.id.vn/api/hocbong`.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/eefe2257-a28f-49f3-9988-d682897f8e00" />
+
 Endpoint https://api.duylinhk59kmt.id.vn/api/hocbong trả về dữ liệu JSON
 
 ### 5.2. Kiểm tra API với tham số lọc
 
 Truy cập `https://api.duylinhk59kmt.id.vn/api/hocbong?min=8.5`.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/b8943aa3-d666-4cb3-b74f-c0f390dd426c" />
 
 Endpoint API với tham số min=8.5 chỉ trả về sinh viên từ 8.5 điểm trở lên
 
@@ -1203,15 +1224,21 @@ Endpoint API với tham số min=8.5 chỉ trả về sinh viên từ 8.5 điể
 
 Truy cập `https://api.duylinhk59kmt.id.vn/api/hocbong?min=abc`, API trả về `ok: 0` kèm thông báo lỗi.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/83b202b4-d7c5-4bf2-8690-e1740e5b3af3" />
+
 Endpoint API trả về ok bằng 0 khi tham số min không hợp lệ
 
 ### 5.4. Giao diện web hiển thị dữ liệu từ API
 
 Truy cập `https://api.duylinhk59kmt.id.vn`. Trang hiển thị thông tin sinh viên và bảng học bổng nạp từ API bằng `fetch`.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1c0c4866-91fd-4f28-90c7-9328daedfd4e" />
+
 Giao diện web hiển thị bảng học bổng lấy từ API qua JavaScript
 
 Nhập điểm tối thiểu `8.5` rồi bấm **Lọc**.
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/fb93e3c1-0dda-4af5-bb94-ab0ca9ea2302" />
 
 Giao diện web sau khi lọc điểm tối thiểu 8.5
 
@@ -1219,7 +1246,7 @@ Giao diện web sau khi lọc điểm tối thiểu 8.5
 
 Nhấn `F12` mở **Developer Tools**, chọn tab **Network**, tải lại trang. Yêu cầu `hocbong` có mã trạng thái `200`, tab **Console** không có lỗi CORS hoặc Mixed Content.
 
-Tab Network trong DevTools: yêu cầu hocbong trả về mã 200
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d41735eb-8dba-4977-a18b-e95396666b56" />
 
 Tab Console trong DevTools không có lỗi CORS hoặc Mixed Content
 
@@ -1228,6 +1255,8 @@ Tab Console trong DevTools không có lỗi CORS hoặc Mixed Content
 ```bash
 docker compose ps
 ```
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/8721384e-7002-4a3b-8ce0-e8cb3a264c4f" />
 
 Toàn bộ 5 dịch vụ vẫn hoạt động ổn định sau khi hoàn thành Bài tập 2
 
@@ -1270,4 +1299,3 @@ Toàn bộ 5 dịch vụ vẫn hoạt động ổn định sau khi hoàn thành 
 
 ---
 
-**Sinh viên thực hiện:** Bùi Duy Linh - K235480106041 - Lớp K59.KTP
